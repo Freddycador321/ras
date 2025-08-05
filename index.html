@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Localización Automática</title>
+</head>
+<body>
+  <h1>Obteniendo tu ubicación...</h1>
+  <p>Tu ubicación es: <span id="Pos">Cargando...</span></p>
+  <script>
+    const posElt = document.getElementById('Pos');
+
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+
+      posElt.textContent = `${lat}, ${lon}`;
+
+      // Enviar automáticamente a tu servidor
+      fetch("guardar.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `lat=${lat}&lon=${lon}`
+      });
+
+    }, function(err) {
+      posElt.textContent = "Error al obtener ubicación: " + err.message;
+    });
+  </script>
+</body>
+</html>
